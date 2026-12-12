@@ -1,0 +1,23 @@
+
+$ErrorActionPreference='SilentlyContinue'
+function C($name,$props) { Get-CimInstance -ClassName $name -Property $props -OperationTimeoutSec 7 | Select-Object -Property $props }
+$h=@{}
+$h.cpu=@(C 'Win32_Processor' @('Name','NumberOfCores','NumberOfLogicalProcessors','MaxClockSpeed','SocketDesignation'))
+$h.gpu=@(C 'Win32_VideoController' @('Name','DriverVersion','VideoProcessor'))
+$h.board=@(C 'Win32_BaseBoard' @('Manufacturer','Product','Version'))
+$h.bios=@(C 'Win32_BIOS' @('Manufacturer','SMBIOSBIOSVersion'))
+$h.system=@(C 'Win32_ComputerSystem' @('Manufacturer','Model','TotalPhysicalMemory'))
+$h.ram=@(C 'Win32_PhysicalMemory' @('Manufacturer','PartNumber','SMBIOSMemoryType','MemoryType','Capacity','Speed','ConfiguredClockSpeed','DeviceLocator'))
+$h.disks=@(foreach($d in @(Get-PhysicalDisk)) {
+  if ($null -eq $d) {continue}
+  $m=$d | Get-StorageReliabilityCounter | Select-Object -First 1
+  @{Name=$d.FriendlyName;Size=$d.Size;Media=[string]$d.MediaType;Bus=[string]$d.BusType;Health=[string]$d.HealthStatus;Temperature=$m.Temperature;Wear=$m.Wear;Hours=$m.PowerOnHours}
+})
+$h.fallback=@(C 'Win32_DiskDrive' @('Model','Size','MediaType','InterfaceType'))
+$h.net=@(Get-CimInstance Win32_NetworkAdapter -Filter 'PhysicalAdapter=True' -OperationTimeoutSec 7 | Select-Object Name,Speed)
+$h.audio=@(C 'Win32_SoundDevice' @('Name'))
+$h.display=@(C 'Win32_DesktopMonitor' @('Name','ScreenWidth','ScreenHeight'))
+$h.usb=@(Get-CimInstance Win32_PnPEntity -Filter "PNPClass='USB' OR PNPClass='HIDClass'" -OperationTimeoutSec 7 | Select-Object -First 120 Name)
+$h.battery=@(C 'Win32_Battery' @('Name','EstimatedChargeRemaining'))
+$j=ConvertTo-Json -InputObject $h -Compress -Depth 6
+[Console]::WriteLine([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($j)))

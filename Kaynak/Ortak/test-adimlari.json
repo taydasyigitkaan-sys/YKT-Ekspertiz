@@ -1,0 +1,8 @@
+{
+  "display": "Tam ekran düz renklerde sabit parlak veya karanlık nokta, çizgi ve titreme ara. Boşluk/sağ ok: sonraki renk. Esc: çıkış. İkinci monitör için pencereyi o ekrana taşı.",
+  "usb": "Her fiziksel porta sağlam bir USB aygıtını sırayla tak. Takıldığını ve çalıştığını doğrula. Windows'un bir aygıtı algılaması, bütün portların sağlam olduğunu göstermez.",
+  "audio": "Test tonunu düşük sesle dinle. Mikrofon ölçümü sırasında konuş; uygulama ses kaydetmez veya saklamaz. Bir hoparlörden ton gelmesi mikrofonun çalıştığını göstermez.",
+  "network": "Wi-Fi ve Ethernet'i mümkünse ayrı ayrı bağla. Bağlantı kontrolü yalnızca yerel durumu okur; internet veya hız testi yapmaz.",
+  "battery": "Dizüstüyse adaptörü tak ve durumunu oku. Güvenliyse kısa süre çıkarıp cihazın pille açık kaldığını doğrula. Prizde kalmasını gerektiren bir cihazda bu adımı atla.",
+  "case": "Kasa, vidalar, menteşeler, bağlantı noktaları ve fan sesine bak. Güç kaynağını açma. Darbe, şişme veya ciddi ısınma varsa kullanmaya devam etme."
+}

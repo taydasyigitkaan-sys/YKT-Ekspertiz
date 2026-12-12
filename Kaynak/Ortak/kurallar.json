@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "ram_tolerans_gb": 0.3,
+  "disk_tolerans_orani": 0.025,
+  "dahili_disk_baglantilari": [
+    "NVMe",
+    "SATA",
+    "ATA",
+    "IDE",
+    "SAS",
+    "RAID",
+    "UFS",
+    "MMC"
+  ],
+  "karsilastirma_bilesenleri": [
+    "cpu",
+    "gpu",
+    "ram",
+    "storage",
+    "motherboard"
+  ],
+  "alim_kontrolu": {
+    "display": "Ekran / ölü piksel",
+    "usb": "USB bağlantıları",
+    "audio": "Ses ve mikrofon",
+    "network": "Wi-Fi / Ethernet",
+    "battery": "Pil ve şarj",
+    "case": "Kasa ve fiziksel durum"
+  },
+  "alim_durumlari": {
+    "unchecked": "Denenmedi",
+    "passed": "Sorun görülmedi",
+    "issue": "Sorun var"
+  }
+}

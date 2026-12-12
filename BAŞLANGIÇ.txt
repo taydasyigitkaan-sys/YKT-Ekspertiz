@@ -1,0 +1,122 @@
+YKT Ekspertiz 0.6.11 — Tek panel
+
+Windows 10/11 64 bit: ZIP'i yazılabilir bir klasöre çıkar ve
+YKT Ekspertiz.exe dosyasını aç. EXE yalnızca yerleşik .NET Framework
+4.8/4.8.1 kullanır; Python ve yan dosya gerekmez.
+
+DONANIMI TARA → Parçalar, ilan alanları ve sonuçlar aynı panelde.
+Son tarama ve zamanı otomatik kaydedilir. Yeniden açtığında "önceki
+tarama" olarak görünür; güncel donanım için tekrar tara.
+
+RAPORU KAYDET → Son ilan bilgileri ve tarihli TXT raporu aynı klasöre.
+KATALOĞU GÜNCELLE → Yalnızca açık parça listesi aynı klasöre.
+KLASÖRÜ AÇ → Ekspertiz Rapor klasörünü doğrudan açar.
+
+Ekspertiz Rapor/
+  son-tarama.json      Son okunan donanım ve zaman
+  son-ilan.json        En son rapora kaydedilen ilan bilgileri
+  katalog-guncel.json  Varsa güncellenen parça listesi
+  YKT_Rapor_*.txt      Kaydedilen raporlar
+
+Kaynak/
+  Visual Studio/YKT_Ekspertiz.sln : C# WinForms çözümü
+  Python/app.py                   : Python/Tk masaüstü sürümü
+  Ortak/                          : Windows donanım sorgusu,
+                                     katalog ve karşılaştırma ayarları
+
+İki sürüm aynı Windows sorgusunu ve temel kuralları kullanır.
+Tarama/ilan verisinin bir sürümden diğerine okunması test edildi.
+Linux ve macOS için Python sürümünde işletim sistemine özel okuyucular
+kullanılır. Donanımın bildirmediği değerler tahmin edilmez.
+
+Visual Studio 2022: .NET masaüstü geliştirme ve .NET Framework 4.8
+hedefleme bileşeniyle çözümü aç. Python sürümünde Python 3.9+ ve Tk gerekir:
+python -B Kaynak/Python/app.py  (Linux/macOS: python3 -B ...)
+
+Uygulama kendi verilerini yalnızca Ekspertiz Rapor'a yazar. Windows,
+tarayıcı veya başka bir uygulamanın kendi sistem kayıtlarını yönetmez.
+Eski sürümdeki dışarıda kalan raporlar kendiliğinden taşınmaz. Bu bir
+donanım ön kontrolüdür, arızasızlık garantisi değildir.
+
+Katalog: TechFuelHQ PC Builder Parts Dataset, CC BY 4.0.
+https://github.com/iBlessi/pc-builder-parts — lisans Kaynak/Ortak içinde.
+
+
+0.5.1: Sabit başlık ayrı satıra alındı; koyu girişler ve renkli durum çipleri eklendi.
+
+0.5.2: Başlık üç ayrı satırda; RAM/disk özetleri ve tıklanabilir ayrıntılar eklendi.
+
+0.5.3: Üst başlık sabit ölçülerle çiziliyor; alt yazı ve logo kesilmiyor.
+
+0.6 — İkinci el alım araçları
+- Sadece farklar: ilanla uyuşmayan satırları gösterir, Tüm satırlar geri getirir.
+- Öncekiyle kıyasla: son iki taramada işlemci, ekran kartı, RAM, disk ve anakart
+  farklarını gösterir. Sıcaklık veya disk çalışma saati parça değişimi sayılmaz.
+  Sistem bir parçayı bir taramada bildirmemişse sonuç doğrulanmadı olarak kalır.
+- Alım kontrolü: Ekran, USB, ses/mikrofon, ağ, pil/şarj ve kasa için elle
+  deneyip sonuç seç. Alıcı notu ve seçimler TXT raporuna eklenir.
+  Bu kontroller uygulama tarafından otomatik yapılmaz.
+
+Ekspertiz Rapor içinde onceki-tarama.json ve alim-kontrolu.json da
+saklanır. Önceki tarama ikinci başarılı taramadan sonra oluşur.
+
+0.6.1: Alım kontrolünde üç koyu durum düğmesi. Tablo çubuksuz; fare tekerleği ve Page Up / Page Down ile kaydırılabilir.
+
+0.6.2: Alım kontrolü üç sütunda daha kısa; seçili durumlar işaretli.
+Ayrıntıyı kopyala ve Son raporu aç kolaylıkları eklendi.
+
+0.6.3: Tablo başlığı ve gövde aynı genişliği kullanır. Tekerlek tam satır kaydırır.
+
+0.6.4 — Alım kontrolü → Testleri başlat
+- Otomatik tara: yeni donanım taraması, USB aygıt sayısı, Windows ağ durumu ve pil/adaptör.
+- Ekran: 5 düz renk; final kararı gözle verilir.
+- USB: önce oku, sağlam aygıtı bir porta tak, sonra karşılaştır. Her port için sırayla dene.
+- Ses: kısa düşük seviyeli ton; mikrofon ölçümü 3 saniye, yalnızca düğmeye basınca.
+  Ses dosyası üretilmez; sadece seviye raporlanır.
+- Ağ ve pil: güncel durumu oku; internet hızı, pil kapasitesi ve kalan ömür ölçülmez.
+- Kasa/fan/menteşe gözle kontrol edilir. CPU/GPU/RAM yük ve uzun disk testleri yapılmaz.
+- Otomatik sonuçlar elle verilen kararı değiştirmez. Atlananlar denenmedi kalır;
+  önceki işaret bir daha test edilene kadar ayrıca görülebilir. Raporu kaydet ile
+  bu oturumun yeni ölçümleri ve elle verilen kararlar aynı TXT rapora yazılır.
+- Python: aynı rehber ve renk testi, sistem sesi ve aygıt envanteri; Windows EXE'nin
+  canlı bağlantı ve mikrofon seviye ölçümü Python sürümünde bulunmaz.
+
+0.6.5 — Alım testi sonuçlarının doğruluğu
+- Renk testini yarıda kapatırsan raporda gerçekten açılan renk sayısı görünür.
+- Otomatik USB, ağ ve pil kayıtları elle başlatılan ölçümleri ezmez.
+- Alım testleri penceresini otomatik tarama sırasında kapatmak yeni ölçümleri kaydetmez.
+- Windows mikrofon girişi bildirmediğinde veya giriş meşgulse farklı açıklama görünür.
+
+0.6.6 — Disk raporu
+- Aynı modelden iki fiziksel disk ayrı ayrı sayılır ve rapora yazılır.
+- Windows durum bilgisi, okunabilen disk sayaçlarından ayrı gösterilir. Normal durum
+  ifadesi SMART verisinin okunduğu veya diskin arızasız olduğu anlamına gelmez.
+- Boş/geçersiz sayaçlar rapora sayısal değer olarak girmez. 0 saat ve %0 yıpranma
+  yalnızca sayı olarak bildirildiyse gösterilir. Linux NVMe'de %100 üzeri tahmini
+  yıpranma gizlenmez; bu değer tek başına arıza kararı değildir.
+
+0.6.7 — Tarama geçmişi
+- Son tarama okunamazsa önceki sağlam kopya gösterilir ve raporda kaynak belirtilir.
+- Eski kayıt kendisiyle kıyaslanmaz. Yeni tarama kaydedilene kadar yedeğe dokunulmaz.
+- Önceki dosya bozuksa sağlam son tarama yine açılır. Yeni tarama geçersiz bir
+  son kaydı sağlam yedeğin üstüne taşımaz. Kayıt klasörü değişmedi.
+
+0.6.8 — Katalog doğrulama
+- Bozuk model satırı, yanlış tipte kapasite/VRAM ve geçersiz soket/DDR alanı
+  güncellemeyi durdurur; geçerli katalog değişmez. Yerel güncel dosya okunamazsa
+  paketle gelen başlangıç kataloğu kullanılır.
+
+0.6.9 — RAM karşılaştırması
+- Sistem yalnızca kullanılabilir belleği bildirirse bu sayı takılı modüllerin
+  toplamı gibi karşılaştırılmaz. Kapasite ve DDR ayrı doğrulanır.
+- Sadece kapasite belirtilmişse uygulama DDR eşleşti iddiasında bulunmaz.
+
+0.6.10 — Ekran kartı karşılaştırması
+- Ekran kartı adı birebir eşleşse de ilandaki VRAM doğrulanmış sayılmaz.
+- Aynı GPU'nun Mobile ve Laptop adları eşleşir; masaüstü karşılığı ayrı tutulur.
+
+0.6.11 — Uzun donanım ayrıntıları
+- Bileşene tıklayınca bilgiyi aynı panelde Genişlet / Daralt ile oku.
+- Ayrıntı metni satıra sarmalanır. Metin üzerinde tekerlek, Page Up / Page Down ve
+  Ctrl+Home / Ctrl+End ile gezin. Tab tuşuyla alana odaklanabilirsin.
+- Ayrıntıyı kopyala tüm metni alır. Donanım tablosuna kaydırma çubuğu eklenmedi.
